@@ -436,3 +436,35 @@ section.s:last-of-type{padding-bottom:18px}
 @media (max-width:640px){
   .wa-float{right:14px;width:56px;height:56px}
 }
+
+/* Imágenes de los botones de cursos: escritorio y móvil */
+.courses {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.courses a {
+  min-height: 220px;
+  font-size: clamp(1.4rem, 4.5vw, 2.6rem);
+  background-color: #fff;
+  background-image: var(--img);
+  background-position: var(--pos, center);
+  background-size: var(--size, cover);
+  background-repeat: no-repeat;
+}
+
+/* Ajuste específico para celulares y pantallas chicas */
+@media (max-width: 768px) {
+  .courses a {
+    min-height: 135px;
+    padding: 18px 20px;
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+    background-position: var(--m-pos, var(--pos, center));
+    background-size: var(--m-size, var(--size, cover));
+  }
+
+  /* Degradado más sólido a la izquierda en móvil para que el texto siempre se lea bien sobre los logos */
+  .courses a::before {
+    background: var(--ov, linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.72) 55%, rgba(255,255,255,.15) 100%));
+  }
+}
