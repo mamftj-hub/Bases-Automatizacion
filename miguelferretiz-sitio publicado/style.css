@@ -391,3 +391,48 @@ section.s:last-of-type{padding-bottom:18px}
 .courses + h2{
   margin-top:56px;
 }
+
+/* ---------- Botón flotante de WhatsApp ---------- */
+.wa-float{
+  position:fixed;
+  right:20px;
+  bottom:calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index:50;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:#25d366;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.wa-float:hover{
+  transform:scale(1.08);
+  box-shadow:0 8px 22px rgba(0,0,0,.32);
+}
+.wa-float svg{
+  width:34px;
+  height:34px;
+  fill:#fff;
+}
+.wa-float::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:#25d366;
+  z-index:-1;
+  animation:wa-pulse 2.4s ease-out infinite;
+}
+@keyframes wa-pulse{
+  0%{transform:scale(1);opacity:.55}
+  100%{transform:scale(1.55);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .wa-float::before{animation:none}
+}
+@media (max-width:640px){
+  .wa-float{right:14px;width:56px;height:56px}
+}
