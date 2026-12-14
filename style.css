@@ -517,3 +517,21 @@ section.s:last-of-type{padding-bottom:18px}
 }
   
 }
+
+/* Sección de pago en celular: que nada se salga del marco */
+.inv-pay>*{min-width:0}
+.mp-account>div{min-width:0}
+@media(max-width:900px){.inv-pay{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){
+  .inv-pay{padding:24px 16px;gap:22px}
+  .inv .eyebrow{font-size:1rem;letter-spacing:.18em}
+  .inv-pay-l h3{font-size:1.6rem;overflow-wrap:anywhere}
+  .inv-pay .inv-btn{font-size:.9rem;padding:14px 12px;text-align:center;flex-wrap:wrap}
+  .mp-account{gap:12px}
+  .mp-account img,.mp-account>svg{width:60px!important;height:auto!important}
+  .mp-account b{font-size:1.15rem}
+  .mp-num{font-size:.95rem;word-break:normal;white-space:nowrap}
+  .mp-name{font-size:.95rem}
+  .inv-row span{overflow-wrap:anywhere}
+}
+@media(max-width:359px){.mp-num{white-space:normal;word-break:break-all}}
