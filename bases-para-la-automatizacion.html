@@ -144,22 +144,38 @@
     <div class="inv-pay">
       <div class="inv-pay-l">
         <span class="eyebrow">Método de pago principal</span>
-        <h3>Pagar con <span>Mercado Pago</span></h3>
+        <h3>Pagar con <span class="js-pago-principal">Mercado Pago</span></h3>
         <p>Una vez realizado el pago, envía tu comprobante por WhatsApp o correo para asegurar tu lugar.</p>
       </div>
       <div class="inv-pay-r">
-        <div class="mp-account">
+        <div class="mp-account js-pago-mp">
           <img src="img/mercadopago.png" alt="Mercado Pago">
           <div>
             <b>Mercado Pago:</b>
-            <div class="mp-numrow"><span class="mp-num" id="mp-num">722969069149672678</span><button type="button" class="mp-copy" id="mp-copy" aria-label="Copiar número de cuenta de Mercado Pago">Copiar</button></div>
+            <div class="mp-numrow"><span class="mp-num" id="mp-num">722969069149672678</span><button type="button" class="mp-copy" id="mp-copy" data-copy="mp-num" aria-label="Copiar número de cuenta de Mercado Pago">Copiar</button></div>
             <span class="mp-name">Miguel Angel Martinez Ferretiz</span>
+          </div>
+        </div>
+        <div class="mp-account js-pago-zelle-main" style="display:none">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="width:92px;height:92px;flex:none"><rect width="24" height="24" rx="6" fill="#6D1ED4"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="#fff">Z</text></svg>
+          <div>
+            <b>Zelle:</b>
+            <div class="mp-numrow"><span class="mp-num" id="zelle-num">706 254 24 00</span><button type="button" class="mp-copy" data-copy="zelle-num" aria-label="Copiar número de Zelle">Copiar</button></div>
+            <span class="mp-name">mamftj@gmail.com</span>
+          </div>
+        </div>
+        <div class="mp-account js-pago-nequi" style="display:none">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="width:92px;height:92px;flex:none"><rect width="24" height="24" rx="6" fill="#200020"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="#DA0081">N</text></svg>
+          <div>
+            <b>Nequi:</b>
+            <div class="mp-numrow"><span class="mp-num" id="nequi-num">3102252657</span><button type="button" class="mp-copy" data-copy="nequi-num" aria-label="Copiar número de Nequi">Copiar</button></div>
+            <span class="mp-name">Carla Puyo</span>
           </div>
         </div>
         <a class="inv-btn line" href="https://wa.me/17062542400"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9.2 8.6c0 3.2 2.9 6.1 6.1 6.1l.9-1.5-1.9-.9-.9.8a3.6 3.6 0 0 1-1.8-1.8l.8-.9-.9-1.9z"/></svg>Enviar comprobante</a>
         <div class="inv-sec">
           <span class="eyebrow">Métodos secundarios:</span>
-          <div class="inv-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#6D1ED4"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="#fff">Z</text></svg><span>Zelle: 706 254 24 00 / mamftj@gmail.com</span></div>
+          <div class="inv-row js-pago-zelle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#6D1ED4"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="#fff">Z</text></svg><span>Zelle: 706 254 24 00 / mamftj@gmail.com</span></div>
           <div class="inv-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0070E0"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-style="italic" font-size="16" fill="#fff">P</text></svg><span>PayPal: mamftj@gmail.com</span></div>
         </div>
       </div>
@@ -204,27 +220,30 @@
 
 <script>
 (function(){
-  var btn=document.getElementById('mp-copy'),num=document.getElementById('mp-num');
-  if(!btn||!num)return;
-  function done(ok){
-    btn.textContent=ok?'¡Copiado!':'Selecciona y copia';
-    btn.classList.toggle('ok',ok);
-    setTimeout(function(){btn.textContent='Copiar';btn.classList.remove('ok');},2000);
-  }
-  function fallback(){
-    try{
-      var r=document.createRange();r.selectNodeContents(num);
-      var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
-      done(document.execCommand('copy'));
-    }catch(e){done(false);}
-  }
-  btn.addEventListener('click',function(){
-    var t=num.textContent.trim();
-    try{
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(t).then(function(){done(true);},fallback);
-      }else{fallback();}
-    }catch(e){fallback();}
+  var btns=document.querySelectorAll('.mp-copy[data-copy]');
+  Array.prototype.forEach.call(btns,function(btn){
+    var num=document.getElementById(btn.getAttribute('data-copy'));
+    if(!num)return;
+    function done(ok){
+      btn.textContent=ok?'¡Copiado!':'Selecciona y copia';
+      btn.classList.toggle('ok',ok);
+      setTimeout(function(){btn.textContent='Copiar';btn.classList.remove('ok');},2000);
+    }
+    function fallback(){
+      try{
+        var r=document.createRange();r.selectNodeContents(num);
+        var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+        done(document.execCommand('copy'));
+      }catch(e){done(false);}
+    }
+    btn.addEventListener('click',function(){
+      var t=num.textContent.trim();
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(t).then(function(){done(true);},fallback);
+        }else{fallback();}
+      }catch(e){fallback();}
+    });
   });
 })();
 </script>
@@ -256,6 +275,19 @@
     for(var i=0;i<els.length;i++)els[i].textContent=p.txt;
     var nota=document.querySelector('.js-precio-nota');
     if(nota)nota.hidden=!p.nota;
+    /* Métodos de pago:
+       MX = Mercado Pago + PayPal
+       CO = Nequi + PayPal
+       US = Zelle + PayPal
+       resto = Mercado Pago + Zelle + PayPal */
+    var co=(cat==='CO'),us=(cat==='US');
+    function ver(sel,on){var e=document.querySelector(sel);if(e)e.style.display=on?'':'none';}
+    ver('.js-pago-mp',!co&&!us);
+    ver('.js-pago-nequi',co);
+    ver('.js-pago-zelle-main',us);
+    ver('.js-pago-zelle',cat!=='MX'&&!co&&!us);
+    var pr=document.querySelector('.js-pago-principal');
+    if(pr)pr.textContent=co?'Nequi':(us?'Zelle':'Mercado Pago');
   }
   /* 1) Estimación inmediata por zona horaria (sin esperar a internet) */
   try{
