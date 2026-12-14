@@ -29,7 +29,7 @@
   <div class="wrap">
     <span class="hero-eyebrow">Curso en vivo · Modalidad online</span>
     <h1>Bases para la<br><span>Automatización</span></h1>
-    <p class="hero-lead">Entiende la lógica que rige cada máquina en la industria.<br><b>Por solo 1500 MXN / 90 USD.</b></p>
+    <p class="hero-lead">Entiende la lógica que rige cada máquina en la industria.<br><b>Por solo <span class="js-precio">1,500 MXN</span>.</b></p>
     <div class="hero-actions">
       <a class="inv-btn solid" href="#inscripcion">Quiero inscribirme</a>
       <a class="inv-btn line" href="#temario">Ver temario completo</a>
@@ -133,7 +133,8 @@
 <section class="s inv" id="precio">
   <div class="wrap">
     <span class="eyebrow">Inversión</span>
-    <h2>1500 MXN / 90 dlls. ¿Qué incluye tu pago?</h2>
+    <h2><span class="js-precio">1,500 MXN</span>. ¿Qué incluye tu pago?</h2>
+    <p class="intro js-precio-nota" hidden>Precio en dólares: haz la conversión a tu moneda local según el tipo de cambio del día.</p>
     <div class="inv-incl">
       <div class="inv-item"><span class="n">01</span><p>Acceso a 10 clases en vivo, 2 horas mínimo cada clase.</p></div>
       <div class="inv-item"><span class="n">02</span><p>Acceso a grupo de WhatsApp para estar en contacto.</p></div>
@@ -225,6 +226,56 @@
       }else{fallback();}
     }catch(e){fallback();}
   });
+})();
+</script>
+<script>
+/* Precio según el país del visitante */
+(function(){
+  var PRECIOS={
+    MX:{txt:'1,500 MXN'},
+    US:{txt:'99 USD'},
+    EU:{txt:'99 USD'},
+    CO:{txt:'260,000 COP'},
+    LATAM:{txt:'75 USD',nota:true},
+    OTRO:{txt:'99 USD'}
+  };
+  var EUROPA='AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA VA XK'.split(' ');
+  var LATAM='AR BO BR CL CR CU DO EC GT HN NI PA PE PY SV UY VE BZ GY SR HT'.split(' ');
+  function categoria(pais){
+    pais=(pais||'').toUpperCase();
+    if(pais==='MX')return 'MX';
+    if(pais==='CO')return 'CO';
+    if(pais==='US'||pais==='PR')return 'US';
+    if(EUROPA.indexOf(pais)>-1)return 'EU';
+    if(LATAM.indexOf(pais)>-1)return 'LATAM';
+    return 'OTRO';
+  }
+  function mostrar(cat){
+    var p=PRECIOS[cat]||PRECIOS.OTRO;
+    var els=document.querySelectorAll('.js-precio');
+    for(var i=0;i<els.length;i++)els[i].textContent=p.txt;
+    var nota=document.querySelector('.js-precio-nota');
+    if(nota)nota.hidden=!p.nota;
+  }
+  /* 1) Estimación inmediata por zona horaria (sin esperar a internet) */
+  try{
+    var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    var MXTZ=/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana)$/;
+    var USTZ=/^(America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Adak|Menominee|Metlakatla|Yakutat|Puerto_Rico|Indiana\/.*|Kentucky\/.*|North_Dakota\/.*)|Pacific\/Honolulu)$/;
+    var LATZ=/^America\/(Argentina\/.*|Buenos_Aires|La_Paz|Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Maceio|Santarem|Noronha|Eirunepe|Santiago|Punta_Arenas|Costa_Rica|Havana|Santo_Domingo|Guayaquil|Guatemala|Tegucigalpa|Managua|Panama|Lima|Asuncion|El_Salvador|Montevideo|Caracas|Belize|Guyana|Paramaribo|Port-au-Prince)$/;
+    if(MXTZ.test(tz))mostrar('MX');
+    else if(tz==='America/Bogota')mostrar('CO');
+    else if(USTZ.test(tz))mostrar('US');
+    else if(tz.indexOf('Europe/')===0)mostrar('EU');
+    else if(LATZ.test(tz))mostrar('LATAM');
+    else if(tz)mostrar('OTRO');
+  }catch(e){}
+  /* 2) Confirmación por país real (dirección IP) */
+  try{
+    fetch('https://api.country.is/').then(function(r){return r.json();})
+      .then(function(d){if(d&&d.country)mostrar(categoria(d.country));})
+      .catch(function(){});
+  }catch(e){}
 })();
 </script>
 <a class="wa-float" href="https://wa.me/17062542400?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20Bases%20para%20la%20Automatizaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="Escríbeme por WhatsApp">
