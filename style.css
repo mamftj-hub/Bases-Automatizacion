@@ -503,4 +503,17 @@ section.s:last-of-type{padding-bottom:18px}
   .courses a::before {
     background: var(--ov, linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.72) 55%, rgba(255,255,255,.15) 100%));
   }
+
+ /* Agregar LOGO en Seccion de Proxima convocatoria. */
+.convocatoria-logo {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.convocatoria-logo img {
+  width: 120px;
+  height: auto;
+  border-radius: 12px;
+}
+  
 }
