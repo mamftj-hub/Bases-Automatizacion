@@ -118,7 +118,7 @@ a{color:inherit}
 <!-- ===================== ESTADO DEL CONTROLADOR (datos clave) ===================== -->
 <style>
 .status{background:rgba(8,15,28,.6);backdrop-filter:blur(6px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.status .wrap{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:0;align-items:stretch}
+.status .wrap{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
 .leds{display:grid;grid-template-columns:repeat(2,auto);gap:10px 18px;padding:22px 28px 22px 0;border-right:1px solid var(--line);font:500 .78rem var(--mono);color:var(--muted)}
 .leds span{display:flex;align-items:center;gap:8px}
 .leds i{width:10px;height:10px;border-radius:50%;background:var(--on);box-shadow:0 0 8px var(--on)}
@@ -128,7 +128,8 @@ a{color:inherit}
 .fact:last-child{border-right:0}
 .fact b{display:block;font:700 1.7rem var(--head);line-height:1.1}
 .fact span{color:var(--muted);font-size:.92rem}
-@media(max-width:900px){.status .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.leds{display:none}.fact{padding:18px 12px}.fact b{font-size:1.3rem}}
+.fact.precio b{color:var(--on)}
+@media(max-width:900px){.status .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.leds{display:none}.fact{padding:18px 12px}.fact b{font-size:1.3rem}.fact:nth-child(3){border-right:0}.fact:nth-child(-n+3){border-bottom:1px solid var(--line)}}
 </style>
 <div class="status">
   <div class="wrap">
@@ -139,6 +140,7 @@ a{color:inherit}
     <div class="fact"><b>9 clases</b><span>en vivo, cada semana</span></div>
     <div class="fact"><b>2 horas</b><span>duración de cada clase</span></div>
     <div class="fact"><b>27 de febrero</b><span>inicio · 9:00 am hora CDMX</span></div>
+    <div class="fact precio"><b class="js-precio">5,000 MXN</b><span>pago único, curso completo</span></div>
   </div>
 </div>
 
