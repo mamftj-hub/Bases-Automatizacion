@@ -1,21 +1,341 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="theme-eplan">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eplan · Miguel Ferretiz</title>
-<meta name="description" content="Curso de Eplan con Miguel Ferretiz.">
+<title>Eplan · Curso en vivo de Diseño Eléctrico</title>
+<meta name="description" content="Aprende diseño eléctrico en EPLAN con el proyecto de una máquina real, como en una integradora. Curso en vivo, modalidad online.">
+<meta property="og:title" content="Eplan · Curso en vivo de Diseño Eléctrico">
+<meta property="og:description" content="Aprende diseño eléctrico en EPLAN con el proyecto de una máquina real, como en una integradora. Curso en vivo, modalidad online.">
+<meta property="og:image" content="https://miguelferretiz.com/img/Eplan.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Eplan: halo blanco que sigue la forma de las letras para que se lean sobre la imagen */
+.hero{--halo:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff,0 0 12px #fff,0 0 18px #fff,0 0 26px rgba(255,255,255,.95)}
+.hero-eyebrow{font-size:1.05rem;font-weight:500;text-shadow:var(--halo)}
+.hero h1{text-shadow:0 0 3px #fff,0 0 8px #fff,0 0 16px #fff,0 0 28px #fff,0 0 44px rgba(255,255,255,.9)}
+.hero-lead{color:#000;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500;font-size:clamp(1.05rem,2.4vw,1.3rem);text-shadow:var(--halo)}
+.hero-lead b{font-weight:700;color:#000}
+@media(max-width:520px){.hero-eyebrow{font-size:.9rem;letter-spacing:.2em}}
+/* Eplan: datos del curso en 4 cuadros */
+.hero-facts{grid-template-columns:repeat(4,1fr);max-width:860px}
+@media(max-width:760px){.hero-facts{grid-template-columns:repeat(2,1fr)}.hero-facts div:nth-child(3){border-left:0}.hero-facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+/* Eplan: temario en tarjetas */
+.syl-list{border-left:0;padding-left:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;counter-reset:none}
+.syl-item{grid-template-columns:1fr;align-content:start;gap:10px;padding:22px 24px;border-radius:14px;transition:transform .2s,box-shadow .2s}
+.syl-item:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(var(--accent-rgb),.14)}
+.syl-item .n{justify-self:start;padding:4px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.syl-item h3{font-size:1.2rem;margin-bottom:6px}
+.syl-item p{font-size:.97rem;line-height:1.55}
+@media(max-width:760px){.syl-list{grid-template-columns:1fr}.syl-item{padding:18px 18px}}
+</style>
 </head>
 <body>
-<main class="soon">
-  <div>
-    <img class="banner" src="img/Eplan.png" alt="Diagrama eléctrico en Eplan">
-    <h1>Eplan</h1>
-    <p>Próximamente</p>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v7M2.5 8h11M4.5 11h7M6.5 14h3"/></svg><span>Eplan</span></a>
+    <a class="l" href="index.html">← Inicio</a>
+    <a class="l" href="#temario">Temario</a>
+    <a class="l" href="#instructor">Instructor</a>
+    <a class="l" href="#precio">Precio</a>
+    <a class="l" href="#faq">Preguntas</a>
+    <a class="nav-cta" href="#inscripcion">Inscribirme</a>
+  </div>
+</header>
+
+<section class="hero" style="--hero-img:url('img/Eplan.png')">
+  <div class="wrap">
+    <span class="hero-eyebrow">Curso en vivo · Modalidad online</span>
+    <h1>Eplan<br><span>Diseño Eléctrico</span></h1>
+    <p class="hero-lead">Te enseñamos a pensar como alguien que diseña, no solo como usar la herramienta.<br><b>Por solo <span class="js-precio">2,500 MXN</span>.</b></p>
+    <div class="hero-actions">
+      <a class="inv-btn solid" href="#inscripcion">Quiero inscribirme</a>
+      <a class="inv-btn line" href="#temario">Ver temario completo</a>
+    </div>
+    <div class="hero-facts">
+      <div>8 clases<br>cada sábado</div>
+      <div>3 horas<br>por clase</div>
+      <div>9:00 am<br>hora de CDMX</div>
+      <div>Inicia el sábado<br>13 de febrero</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div>Proyecto como en una integradora ⟡ Diseño de potencia ⟡ Control en 24 VDC ⟡ Seguridad ⟡ Kinetix y PowerFlex ⟡ Red Ethernet ⟡ E/S del PLC ⟡ Layout de gabinete ⟡ Diagrama neumático ⟡ Lista de materiales ⟡ Documentación  </div></div>
+
+<section class="s who">
+  <div class="wrap">
+    <span class="eyebrow">Perfil</span>
+    <h2>¿Para quién es este curso?</h2>
+    <p class="intro">Está pensado para quienes diseñan, leen o modifican planos eléctricos de máquinas y tableros, y quieren hacerlo con la herramienta que usan los integradores y fabricantes en la industria.</p>
+    <div class="who-grid">
+      <div class="who-card"><span class="n">01</span><h3>Dibujantes que vienen de AutoCAD</h3><p>Diseñadores eléctricos que hoy dibujan en AutoCAD o AutoCAD Electrical y quieren pasar a un diseño basado en datos, con referencias cruzadas, listas de materiales y numeración automáticas.</p></div>
+      <div class="who-card"><span class="n">02</span><h3>Programadores PLC e ingenieros de control</h3><p>Quienes programan las máquinas y necesitan crear o corregir sus propios planos: E/S del PLC, alimentaciones, seguridad y comunicación, sin depender de alguien más.</p></div>
+      <div class="who-card"><span class="n">03</span><h3>Técnicos de mantenimiento y puesta en marcha</h3><p>Personal de planta que trabaja con planos de EPLAN todos los días y quiere leerlos con rapidez, seguir un circuito de página en página y documentar los cambios que hace en campo.</p></div>
+      <div class="who-card"><span class="n">04</span><h3>Estudiantes y recién egresados</h3><p>Estudiantes de ingeniería eléctrica, mecatrónica o electrónica que buscan una habilidad muy pedida por integradoras y fabricantes de tableros, y que hace destacar su CV desde la primera entrevista.</p></div>
+  </div>
+</section>
+
+<section class="s alt syl" id="temario">
+  <div class="wrap">
+    <span class="eyebrow">Temario</span>
+    <h2>Eplan</h2>
+    <p class="intro">Un curso dedicado al uso aplicado del software, donde te propondremos el diseño eléctrico de una máquina, como si trabajaras en una integradora, donde tu tienes que diseñar desde cero. </p>
+    <ol class="syl-list">
+      <li class="syl-item"><span class="n">Clase 01</span><div><h3>Presentación del proyecto, como en una integradora</h3><p>Conoce el proyecto de máquina que diseñaremos desde cero, con la estructura y el orden que se usan en la industria.</p></div></li>
+      <li class="syl-item"><span class="n">Clase 02</span><div><h3>Diseño de potencia</h3><p>Diseña la alimentación principal de la máquina: desde las líneas de voltaje que entrega el cliente hasta los transformadores y los dispositivos de AC.</p></div></li>
+      <li class="syl-item"><span class="n">Clase 03</span><div><h3>Control en 24 VDC y seguridad</h3><p>Distribuye el control en 24 VDC e integra los dispositivos de seguridad, como lo exige una máquina real.</p></div></li>
+      <li class="syl-item"><span class="n">Clase 04</span><div><h3>Kinetix y variadores (VFD)</h3><p>Diseña el circuito de un servodrive Kinetix y de un variador PowerFlex, y aprende a usar referencias cruzadas y a nombrar los cables para que cualquiera pueda seguir el plano.</p></div></li>
+      <li class="syl-item"><span class="n">Clase 05</span><div><h3>Red industrial y E/S del PLC</h3><p>Dibuja la arquitectura de red Ethernet y asigna las señales de entradas y salidas del PLC.</p></div></li>
+      <li class="syl-item"><span class="n">Clase 06</span><div><h3>Layout del gabinete</h3><p>Acomoda los componentes en la platina del gabinete y genera vistas con cotas y cortes, listas para armar el tablero.</p></div></li>
+      <li class="syl-item"><span class="n">Clase 07</span><div><h3>Diagrama neumático</h3><p>Diseña el esquema neumático de la máquina: unidad de mantenimiento, válvulas y actuadores.</p></div></li>
+      <li class="syl-item"><span class="n">Clase 08</span><div><h3>Documentación final y entrega</h3><p>Revisa tu proyecto en busca de errores y genera automáticamente la lista de materiales, el índice y la portada, para entregar un proyecto completo como en la vida real.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+
+
+<section class="s instr" id="instructor">
+  <div class="wrap">
+    <span class="eyebrow">Instructor</span>
+    <h2>Quién te va a enseñar</h2>
+    <div class="instr-photo"><img src="img/instructor-fatima.jpg" alt="Foto de Fatima Ocampo"></div>
+    <h3 class="instr-name">FATIMA <span>OCAMPO</span></h3>
+    <p class="instr-role">Programadora de PLC y Robótica / Diseñadora Eléctrica con +5 años de experiencia en automatización industrial.</p>
+    <p class="instr-bio">Ingeniera en Automatización y Control con +5 años de trayectoria como diseñadora eléctrica y programadora de PLC y robótica en integradoras para la industria automotriz. Experta en llevar proyectos de diseño eléctrico desde la arquitectura de control y selección de componentes hasta la integración en piso de producción.</p>
+    <div class="chips"><span>EPLAN Electric P8</span><span>EPLAN Pro Panel</span><span>AutoCAD Electrical</span><span>Studio 5000</span><span>ABB RobotStudio</span></div>
+    <a class="instr-link" href="https://www.linkedin.com/in/fatima-ocampo-sanchez-ba2856262/">Ver perfil de LinkedIn →</a>
+  </div>
+</section>
+
+<!-- <section class="s instr" id="instructor"> /*Miguel Ferretiz*/
+  <div class="wrap">
+    <span class="eyebrow">Instructor</span>
+    <h2>Quién te va a enseñar</h2>
+    <div class="instr-photo"><img src="img/instructor-edgar.jpg" alt="Foto de Edgar Oros"></div>
+    <h3 class="instr-name">EDGAR <span>OROS</span></h3>
+    <p class="instr-role">Programador PLC · Ingeniero mecatrónico con +10 años de experiencia en la construcción de máquinas a la medida.</p>
+    <p class="instr-bio">Trabaja como ingeniero de control en distintas integradoras de automatización industrial, con experiencia en la creación de máquinas a la medida desde cero para clientes en industrias como automotriz, médica, electrónica, alimenticia y de construcción. Se especializa en Rockwell y Omron.</p>
+    <div class="chips"><span>Rockwell</span><span>Ignition SCADA</span><span>OMRON</span><span>Cognex</span></div>
+    <a class="instr-link" href="https://www.linkedin.com/in/miguel-ferretiz96/">Ver perfil de LinkedIn →</a>
+  </div>
+</section> -->
+
+<!-- TESTIMONIOS OCULTOS POR AHORA (quitar este comentario para mostrarlos)
+<section class="s alt tst">
+  <div class="wrap">
+    <span class="eyebrow">Testimonios</span>
+    <h2>Lo que dicen los egresados</h2>
+    <p class="intro">Historias reales de quienes ya tomaron el curso.</p>
+    <div class="tst-grid">
+      <article class="tst-card">
+        <img class="tst-avatar" src="img/willy.jpg" alt="Willy Alanis">
+        <span class="tst-quote" aria-hidden="true">”</span>
+        <p class="tst-text">Este curso cumplió con mis expectativas de mejorar mis habilidades en programación; considero que es una gran opción si quieres entender las bases y mejorar tu lógica de programación. Además, en las clases en vivo todos pueden aportar experiencias reales de diferentes entornos. 100 % recomendable.</p>
+        <div class="tst-who"><b>Willy Alanis</b><span>Ingeniero de procesos</span><i aria-label="5 estrellas">★★★★★</i></div>
+      </article>
+      <article class="tst-card">
+        <img class="tst-avatar" src="img/juan.jpg" alt="Juan Zamora">
+        <span class="tst-quote" aria-hidden="true">”</span>
+        <p class="tst-text">Este curso fue de mucha utilidad para mí, me ayudó a entender la programación de PLC de una forma más sencilla y dinámica. Lo más valioso fue que pude desarrollar una lógica de programación, lo cual ahora me permite analizar cualquier tipo de sistema automático y determinar la mejor manera de programar la secuencia, sin importar qué marca de PLC use. Agradezco mucho a Miguel por su dedicación y por compartir toda su experiencia; ahora estoy aplicando los conocimientos en mi trabajo y esto me permitirá dar el salto que necesito.</p>
+        <div class="tst-who"><b>Juan Zamora</b><span>Ingeniero de Automatización</span><i aria-label="5 estrellas">★★★★★</i></div>
+      </article>
+      <article class="tst-card">
+        <img class="tst-avatar" src="img/iran.jpg" alt="Iran Gutiérrez">
+        <span class="tst-quote" aria-hidden="true">”</span>
+        <p class="tst-text">He estado en distintos cursos de PLC enfocados en marcas como Siemens y Allen Bradley, pero nunca abarcan los temas de los PLC de seguridad. La experiencia de Miguel aporta más de lo que se propone en el temario. Gracias por la enseñanza y lo simple que es su aplicación.</p>
+        <div class="tst-who"><b>Iran Gutiérrez</b><span>Supervisor Electromecánico</span><i aria-label="5 estrellas">★★★★★</i></div>
+      </article>
+    </div>
+  </div>
+</section>
+-->
+
+<section class="s inv" id="precio">
+  <div class="wrap">
+    <span class="eyebrow">Inversión</span>
+    <h2><span class="js-precio">2,500 MXN</span>. ¿Qué incluye tu pago?</h2>
+    <p class="intro js-precio-nota" hidden>Precio en dólares: haz la conversión a tu moneda local según el tipo de cambio del día.</p>
+    <div class="inv-incl">
+      <div class="inv-item"><span class="n">01</span><p>8 clases en vivo de 3 horas cada una, los sábados a las 9:00 am (hora de la Ciudad de México).</p></div>
+      <div class="inv-item"><span class="n">02</span><p>Acceso a grupo de WhatsApp para estar en contacto.</p></div>
+      <div class="inv-item"><span class="n">03</span><p>Acceso a networking: juntos creamos una comunidad.</p></div>
+    </div>
+    <div class="inv-pay">
+      <div class="inv-pay-l">
+        <span class="eyebrow">Método de pago principal</span>
+        <h3>Pagar con <span class="js-pago-principal">Mercado Pago</span></h3>
+        <p>Una vez realizado el pago, envía tu comprobante por WhatsApp para confirmarlo. Te daremos acceso a la clase y al Drive con los videos de todas las clases que ya hayan pasado.</p>
+      </div>
+      <div class="inv-pay-r">
+        <div class="mp-account js-pago-mp">
+          <img src="img/mercadopago.png" alt="Mercado Pago">
+          <div>
+            <b>Mercado Pago:</b>
+            <div class="mp-numrow"><span class="mp-num" id="mp-num">722969069149672678</span><button type="button" class="mp-copy" id="mp-copy" data-copy="mp-num" aria-label="Copiar número de cuenta de Mercado Pago">Copiar</button></div>
+            <span class="mp-name">Miguel Angel Martinez Ferretiz</span>
+          </div>
+        </div>
+        <div class="mp-account js-pago-zelle-main" style="display:none">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="width:92px;height:92px;flex:none"><rect width="24" height="24" rx="6" fill="#6D1ED4"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="#fff">Z</text></svg>
+          <div>
+            <b>Zelle:</b>
+            <div class="mp-numrow"><span class="mp-num" id="zelle-num">706 254 24 00</span><button type="button" class="mp-copy" data-copy="zelle-num" aria-label="Copiar número de Zelle">Copiar</button></div>
+            <span class="mp-name">mamftj@gmail.com</span>
+          </div>
+        </div>
+        <div class="mp-account js-pago-nequi" style="display:none">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="width:92px;height:92px;flex:none"><rect width="24" height="24" rx="6" fill="#200020"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="#DA0081">N</text></svg>
+          <div>
+            <b>Nequi:</b>
+            <div class="mp-numrow"><span class="mp-num" id="nequi-num">3102252657</span><button type="button" class="mp-copy" data-copy="nequi-num" aria-label="Copiar número de Nequi">Copiar</button></div>
+            <span class="mp-name">Carla Puyo</span>
+          </div>
+        </div>
+        <a class="inv-btn line" href="https://wa.me/17062542400"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9.2 8.6c0 3.2 2.9 6.1 6.1 6.1l.9-1.5-1.9-.9-.9.8a3.6 3.6 0 0 1-1.8-1.8l.8-.9-.9-1.9z"/></svg>Enviar comprobante</a>
+        <div class="inv-sec">
+          <span class="eyebrow">Métodos secundarios:</span>
+          <div class="inv-row js-pago-zelle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#6D1ED4"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="#fff">Z</text></svg><span>Zelle: 706 254 24 00 / mamftj@gmail.com</span></div>
+          <div class="inv-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0070E0"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-style="italic" font-size="16" fill="#fff">P</text></svg><span>PayPal: mamftj@gmail.com</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt faq" id="faq">
+  <div class="wrap">
+    <span class="eyebrow">Preguntas frecuentes</span>
+    <h2>Antes de inscribirte</h2>
+    <div class="faq-list">
+      <div class="faq-item"><h3>¿Necesito experiencia previa?</h3><p>No se requiere experiencia previa, el curso empieza desde cero.</p></div>
+      <div class="faq-item"><h3>¿Qué día y a qué hora son las clases?</h3><p>Los sábados de 9:00 am a 12:00 pm, hora de la Ciudad de México, a partir del 13 de febrero. Si estás en otro país, revisa la diferencia de horario con tu ciudad.</p></div>
+      <div class="faq-item"><h3>¿Las clases son en vivo o grabadas?</h3><p>Las clases son en vivo, pero igual quedan grabadas para quienes no pudieron asistir.</p></div>
+      <div class="faq-item"><h3>¿Recibo algún certificado al finalizar?</h3><p>No entrego certificado; para una entrevista vale más tu conocimiento de Eplan que un certificado.</p></div>
+      <div class="faq-item"><h3>¿Qué necesito para tomar el curso?</h3><p>Computadora y tu compromiso de asistir a las 8 clases.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s cta" id="inscripcion">
+  <div class="wrap">
+    <h2>La próxima convocatoria abre pronto</h2>
+    <p class="cta-text">Mándame tu CV y comprobante de pago para asegurar tu lugar por WhatsApp o correo. Iniciamos el sábado 13 de febrero a las 9:00 am (hora de la Ciudad de México).</p>
+    <div class="cta-actions">
+      <a class="inv-btn solid" href="https://wa.me/17062542400">Escribir por WhatsApp</a>
+      <a class="inv-btn line" href="mailto:mamftj@gmail.com">Escribir por correo</a>
+    </div>
+    <div class="convocatoria-logo" style="width:100%; text-align:center; margin-top:2rem;">
+      <img src="img/MFlogosinfondo.png" alt="Logo MF" width="120" height="120"
+           style="display:block; margin:0 auto; border-radius:12px;">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Eplan · Diseño Eléctrico · mamftj@gmail.com · © 2026<br>
     <a href="index.html">← Volver a la página principal</a>
   </div>
-</main>
+</footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.mp-copy[data-copy]');
+  Array.prototype.forEach.call(btns,function(btn){
+    var num=document.getElementById(btn.getAttribute('data-copy'));
+    if(!num)return;
+    function done(ok){
+      btn.textContent=ok?'¡Copiado!':'Selecciona y copia';
+      btn.classList.toggle('ok',ok);
+      setTimeout(function(){btn.textContent='Copiar';btn.classList.remove('ok');},2000);
+    }
+    function fallback(){
+      try{
+        var r=document.createRange();r.selectNodeContents(num);
+        var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+        done(document.execCommand('copy'));
+      }catch(e){done(false);}
+    }
+    btn.addEventListener('click',function(){
+      var t=num.textContent.trim();
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(t).then(function(){done(true);},fallback);
+        }else{fallback();}
+      }catch(e){fallback();}
+    });
+  });
+})();
+</script>
+<script>
+/* Precio según el país del visitante */
+(function(){
+  var PRECIOS={
+    MX:{txt:'2,500 MXN'},
+    US:{txt:'150 USD'},
+    EU:{txt:'150 USD'},
+    CO:{txt:'430,000 COP'},
+    LATAM:{txt:'115 USD',nota:true},
+    OTRO:{txt:'150 USD'}
+  };
+  var EUROPA='AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA VA XK'.split(' ');
+  var LATAM='AR BO BR CL CR CU DO EC GT HN NI PA PE PY SV UY VE BZ GY SR HT'.split(' ');
+  function categoria(pais){
+    pais=(pais||'').toUpperCase();
+    if(pais==='MX')return 'MX';
+    if(pais==='CO')return 'CO';
+    if(pais==='US'||pais==='PR')return 'US';
+    if(EUROPA.indexOf(pais)>-1)return 'EU';
+    if(LATAM.indexOf(pais)>-1)return 'LATAM';
+    return 'OTRO';
+  }
+  function mostrar(cat){
+    var p=PRECIOS[cat]||PRECIOS.OTRO;
+    var els=document.querySelectorAll('.js-precio');
+    for(var i=0;i<els.length;i++)els[i].textContent=p.txt;
+    var nota=document.querySelector('.js-precio-nota');
+    if(nota)nota.hidden=!p.nota;
+    /* Métodos de pago:
+       MX = Mercado Pago + PayPal
+       CO = Nequi + PayPal
+       US = Zelle + PayPal
+       resto = Mercado Pago + Zelle + PayPal */
+    var co=(cat==='CO'),us=(cat==='US');
+    function ver(sel,on){var e=document.querySelector(sel);if(e)e.style.display=on?'':'none';}
+    ver('.js-pago-mp',!co&&!us);
+    ver('.js-pago-nequi',co);
+    ver('.js-pago-zelle-main',us);
+    ver('.js-pago-zelle',cat!=='MX'&&!co&&!us);
+    var pr=document.querySelector('.js-pago-principal');
+    if(pr)pr.textContent=co?'Nequi':(us?'Zelle':'Mercado Pago');
+  }
+  /* 1) Estimación inmediata por zona horaria (sin esperar a internet) */
+  try{
+    var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    var MXTZ=/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana)$/;
+    var USTZ=/^(America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Adak|Menominee|Metlakatla|Yakutat|Puerto_Rico|Indiana\/.*|Kentucky\/.*|North_Dakota\/.*)|Pacific\/Honolulu)$/;
+    var LATZ=/^America\/(Argentina\/.*|Buenos_Aires|La_Paz|Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Maceio|Santarem|Noronha|Eirunepe|Santiago|Punta_Arenas|Costa_Rica|Havana|Santo_Domingo|Guayaquil|Guatemala|Tegucigalpa|Managua|Panama|Lima|Asuncion|El_Salvador|Montevideo|Caracas|Belize|Guyana|Paramaribo|Port-au-Prince)$/;
+    if(MXTZ.test(tz))mostrar('MX');
+    else if(tz==='America/Bogota')mostrar('CO');
+    else if(USTZ.test(tz))mostrar('US');
+    else if(tz.indexOf('Europe/')===0)mostrar('EU');
+    else if(LATZ.test(tz))mostrar('LATAM');
+    else if(tz)mostrar('OTRO');
+  }catch(e){}
+  /* 2) Confirmación por país real (dirección IP) */
+  try{
+    fetch('https://api.country.is/').then(function(r){return r.json();})
+      .then(function(d){if(d&&d.country)mostrar(categoria(d.country));})
+      .catch(function(){});
+  }catch(e){}
+})();
+</script>
+<a class="wa-float" href="https://wa.me/17062542400?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20Eplan" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="Escríbeme por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+</a>
 </body>
 </html>
