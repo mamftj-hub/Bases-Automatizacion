@@ -140,7 +140,7 @@ a{color:inherit}
     <div class="fact"><b>9 clases</b><span>en vivo, cada semana</span></div>
     <div class="fact"><b>2 horas</b><span>duración de cada clase</span></div>
     <div class="fact"><b>27 de febrero</b><span>inicio · 9:00 am hora CDMX</span></div>
-    <div class="fact precio"><b class="js-precio">5,000 MXN</b><span>pago único, curso completo</span></div>
+    <div class="fact precio"><b class="js-precio">4,999 MXN</b><span>pago único, curso completo</span></div>
   </div>
 </div>
 
@@ -298,7 +298,7 @@ a{color:inherit}
     <p class="intro">Un solo pago por el curso completo.</p>
     <div class="price">
       <div class="box">
-        <div class="big js-precio">5,000 MXN</div>
+        <div class="big js-precio">4,999 MXN</div>
         <p class="note js-precio-nota" hidden>Precio en dólares: haz la conversión a tu moneda local según el tipo de cambio del día.</p>
         <ul class="incl">
           <li>Acceso a 9 clases en vivo.</li>
@@ -396,7 +396,7 @@ a{color:inherit}
           <h4>Temario</h4>
           <p>UDTs, EDS, Produce/Consume, AOIs y Function Blocks, servomotor (hardware y software), Safety PLC y PanelView, en un solo programa.</p>
           <h4>Precio</h4>
-          <p class="js-precio">5,000 MXN</p>
+          <p class="js-precio">4,999 MXN</p>
       </article>
       <article class="cmp">
         <span class="tag" style="color:var(--muted)">Competencia 1</span>
@@ -533,9 +533,9 @@ footer.f a{color:var(--blue)}
 /* Precio y métodos de pago según el país (misma lógica que Bases).
 */
 {
-  /* MX 5,000 MXN · USA, Canadá y Europa 300 USD (Canadá cae en OTRO)
+  /* MX 4,999 MXN · USA, Canadá y Europa 299 USD (Canadá cae en OTRO)
      Colombia y resto de Latinoamérica: equivalente a 5,000 MXN (tipo de cambio dic 2026) */
-  const PRECIOS={MX:{txt:'5,000 MXN'},US:{txt:'300 USD'},EU:{txt:'300 USD'},CO:{txt:'850,000 COP'},LATAM:{txt:'285 USD',nota:true},OTRO:{txt:'300 USD'}};
+  const PRECIOS={MX:{txt:'4,999 MXN'},US:{txt:'299 USD'},EU:{txt:'299 USD'},CO:{txt:'850,000 COP'},LATAM:{txt:'285 USD',nota:true},OTRO:{txt:'299 USD'}};
   const EUROPA='AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA VA XK'.split(' ');
   const LATAM='AR BO BR CL CR CU DO EC GT HN NI PA PE PY SV UY VE BZ GY SR HT'.split(' ');
   const categoria=p=>{p=(p||'').toUpperCase();if(p==='MX')return'MX';if(p==='CO')return'CO';if(p==='US'||p==='PR')return'US';if(EUROPA.includes(p))return'EU';if(LATAM.includes(p))return'LATAM';return'OTRO'};
