@@ -490,7 +490,14 @@ footer.f a{color:var(--blue)}
   const t=document.getElementById('load'),b=document.getElementById('loadbar');
   const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
   let i=0;
-  const paso=()=>{t.textContent=pasos[i];b.style.width=Math.round((i+1)/pasos.length*100)+'%';if(i<pasos.length-1){i++;setTimeout(paso,900)}};
+  const mode=document.getElementById('mode');
+  /* Al llenarse la barra, el indicador pasa a "En línea" y se queda así */
+  const enLinea=()=>{mode.classList.add('on');mode.lastElementChild.textContent='En línea · Rem Run'};
+  const paso=()=>{
+    t.textContent=pasos[i];b.style.width=Math.round((i+1)/pasos.length*100)+'%';
+    if(i<pasos.length-1){i++;setTimeout(paso,900)}
+    else setTimeout(enLinea,quieto?0:500); /* espera la animación de la barra (.5s) */
+  };
   if(quieto){i=pasos.length-1}
   paso();
 }
@@ -498,11 +505,7 @@ footer.f a{color:var(--blue)}
 /* Escalera: los renglones se energizan al hacer scroll */
 {
   const rungs=[...document.querySelectorAll('.rung')];
-  const mode=document.getElementById('mode');
-    const encender=r=>{
-    r.classList.add('on');
-    mode.classList.add('on');mode.lastElementChild.textContent='En línea · Rem Run';
-  };
+  const encender=r=>r.classList.add('on');
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){encender(e.target);io.unobserve(e.target)}}),{rootMargin:'0px 0px -35% 0px'});
     rungs.forEach(r=>io.observe(r));
