@@ -3,7 +3,7 @@
    --glow-rgb en la etiqueta <html>, por ejemplo: style="--glow-rgb:240,125,30" */
 (function () {
   var TAMANO = 240;       // diámetro del brillo en px
-  var INTENSIDAD = 0.34;  // 0 = invisible, 1 = color sólido en el centro
+  var INTENSIDAD = 0.17;  // 0 = invisible, 1 = color sólido en el centro
   var RETRASO = 55;       // ms que tarda en alcanzar al cursor (0 = pegado a él)
 
   if (!window.matchMedia('(any-hover:hover) and (any-pointer:fine)').matches) return;
