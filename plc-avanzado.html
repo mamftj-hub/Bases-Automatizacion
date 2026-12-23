@@ -36,6 +36,9 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--on);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="transicion.css">
+<link rel="expect" href="#titulo-curso" blocking="render">
 </head>
 <body>
 
@@ -97,7 +100,7 @@ a{color:inherit}
   <div class="wrap">
     <div>
       <span class="kick">Curso en vivo · Modalidad online · Studio 5000</span>
-      <h1>PLC <span>Avanzado</span></h1>
+      <h1 id="titulo-curso">PLC <span>Avanzado</span></h1>
       <p class="lead">Uso de funciones avanzadas del software que debes conocer para <b>dominar Studio 5000.</b></p>
       <div class="acts">
         <a class="btn solid" href="#inscripcion">Quiero inscribirme</a>
@@ -550,5 +553,6 @@ footer.f a{color:var(--blue)}
   try{fetch('https://api.country.is/').then(r=>r.json()).then(d=>{if(d&&d.country)mostrar(categoria(d.country))}).catch(()=>{})}catch(e){}
 }
 </script>
+<script src="brillo.js"></script>
 </body>
 </html>

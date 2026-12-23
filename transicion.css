@@ -1,0 +1,25 @@
+/* Elemento compartido: el título del curso viaja del inicio a la página del curso
+   (y de regreso). Funciona junto con transicion.js, que está en index.html.
+   Si el navegador no lo soporta, la página simplemente cambia como siempre.
+   La regla @view-transition que lo activa va escrita en el <head> de cada página:
+   si estuviera aquí y este archivo tardara en cargar, no habría animación. */
+
+/* Título de cada curso = destino del viaje */
+#titulo-curso{view-transition-name:titulo-curso;width:fit-content;max-width:100%}
+/* El botón de WhatsApp se queda quieto durante el cambio */
+.wa-float{view-transition-name:whatsapp}
+
+/* Viaje del título: posición y tamaño */
+::view-transition-group(titulo-curso){animation-duration:.7s;animation-timing-function:cubic-bezier(.3,.9,.25,1);z-index:5}
+::view-transition-old(titulo-curso),::view-transition-new(titulo-curso){width:100%;height:100%;object-fit:contain;mix-blend-mode:normal}
+::view-transition-old(titulo-curso){animation:vt-sale .2s ease-in .12s both}
+::view-transition-new(titulo-curso){animation:vt-entra .2s ease-out .06s both}
+
+/* Primero se despeja la página anterior sobre el color de fondo de la nueva,
+   el título queda solo un instante y luego aparece el contenido */
+::view-transition{background:var(--bg)}
+::view-transition-old(root){animation:vt-sale .2s ease-out both;mix-blend-mode:normal}
+::view-transition-new(root){animation:vt-entra .42s ease-out .24s both;mix-blend-mode:normal}
+
+@keyframes vt-entra{from{opacity:0}}
+@keyframes vt-sale{to{opacity:0}}

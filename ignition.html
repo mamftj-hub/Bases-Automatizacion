@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" style="--glow-rgb:240,125,30">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,15 +7,19 @@
 <meta name="description" content="Curso de Ignition con Miguel Ferretiz.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="transicion.css">
+<link rel="expect" href="#titulo-curso" blocking="render">
 </head>
 <body>
 <main class="soon">
   <div>
     <img class="banner" src="img/Ignition.jpg" alt="Logotipo de Ignition by Inductive Automation">
-    <h1>Ignition</h1>
+    <h1 id="titulo-curso">Ignition</h1>
     <p>Próximamente</p>
     <a href="index.html">← Volver a la página principal</a>
   </div>
 </main>
+<script src="brillo.js"></script>
 </body>
 </html>

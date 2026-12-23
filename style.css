@@ -535,3 +535,14 @@ section.s:last-of-type{padding-bottom:18px}
   .inv-row span{overflow-wrap:anywhere}
 }
 @media(max-width:359px){.mp-num{white-space:normal;word-break:break-all}}
+
+/* ---------- Magnification: iconos que crecen cerca del cursor (magnify.js) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  [data-magnify] a{transform-origin:50% 35%;transition:background-color .2s,color .2s,box-shadow .2s}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  [data-magnify] a:hover{transform:none;z-index:1}
+}
+
+/* ---------- Título del curso ajustado a su texto (transicion.css) ---------- */
+#titulo-curso{margin-inline:auto}

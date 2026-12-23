@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" style="--glow-rgb:46,160,90">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,15 +7,19 @@
 <meta name="description" content="Curso de Impresión 3D con Miguel Ferretiz.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="transicion.css">
+<link rel="expect" href="#titulo-curso" blocking="render">
 </head>
 <body>
 <main class="soon">
   <div>
     <img class="banner" src="img/Impresion3D.jpg" alt="Bambu Lab e impresión 3D">
-    <h1>Impresión 3D</h1>
+    <h1 id="titulo-curso">Impresión 3D</h1>
     <p>Próximamente</p>
     <a href="index.html">← Volver a la página principal</a>
   </div>
 </main>
+<script src="brillo.js"></script>
 </body>
 </html>
