@@ -17,6 +17,9 @@
 /* Bases: "Curso en vivo · Modalidad online" con la misma letra y tamaño que en Eplan */
 .hero-eyebrow{font-size:1.05rem;font-weight:500}
 @media(max-width:520px){.hero-eyebrow{font-size:.9rem;letter-spacing:.2em}}
+/* Bases: datos del curso en 4 cuadros, igual que en Eplan */
+.hero-facts{grid-template-columns:repeat(4,1fr);max-width:860px}
+@media(max-width:760px){.hero-facts{grid-template-columns:repeat(2,1fr)}.hero-facts div:nth-child(3){border-left:0}.hero-facts div:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -43,9 +46,10 @@
       <a class="inv-btn line" href="#temario">Ver temario completo</a>
     </div>
     <div class="hero-facts">
-      <div>10 clases cada sábado</div>
-      <div>2 horas cada clase</div>
-      <div>Iniciamos el 30 de Enero</div>
+      <div>10 clases<br>cada sábado</div>
+      <div>2 horas<br>cada clase</div>
+      <div>Iniciamos el<br>30 de Enero</div>
+      <div>7:00 PM<br>CDMX (GMT-6)</div>
     </div>
   </div>
 </section>
@@ -207,7 +211,7 @@
 <section class="s cta" id="inscripcion">
   <div class="wrap">
     <h2>La próxima convocatoria abre pronto</h2>
-    <p class="cta-text">Mándame tu CV y comprobante de pago por WhatsApp o correo para asegurar tu lugar. Iniciamos este 30 de Enero.</p> 
+    <p class="cta-text">Mándame tu CV y comprobante de pago por WhatsApp o correo para asegurar tu lugar. Iniciamos este 30 de Enero a las 7:00 PM, hora de la Ciudad de México (GMT-6).</p> 
     <div class="cta-actions">
       <a class="inv-btn solid" href="https://wa.me/17062542400">Escribir por WhatsApp</a>
       <a class="inv-btn line" href="mailto:mamftj@gmail.com">Escribir por correo</a>
