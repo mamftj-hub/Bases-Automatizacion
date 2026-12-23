@@ -546,3 +546,15 @@ section.s:last-of-type{padding-bottom:18px}
 
 /* ---------- Título del curso ajustado a su texto (transicion.css) ---------- */
 #titulo-curso{margin-inline:auto}
+
+/* ---------- Magnification en los banners de cursos (solo con mouse o teclado) ----------
+   scale del banner = cuánto crece; scale del span = cuánto crece además el título */
+.courses a span{transform-origin:left center}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .courses a{transition:transform .38s cubic-bezier(.2,.9,.25,1.15),box-shadow .3s,opacity .3s}
+  .courses a span{transition:transform .38s cubic-bezier(.2,.9,.25,1.15)}
+  .courses:has(a:hover) a:not(:hover){transform:scale(.965);opacity:.72}
+  .courses a:hover,.courses a:focus-visible{transform:scale(1.075);z-index:2;box-shadow:0 22px 50px rgba(var(--accent-rgb),.34)}
+  /* En ventanas angostas el título no crece extra, para que no se corte */
+  @media (min-width:1120px){.courses a:hover span,.courses a:focus-visible span{transform:scale(1.14)}}
+}
