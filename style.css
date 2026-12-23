@@ -558,3 +558,22 @@ section.s:last-of-type{padding-bottom:18px}
   /* En ventanas angostas el título no crece extra, para que no se corte */
   @media (min-width:1120px){.courses a:hover span,.courses a:focus-visible span{transform:scale(1.14)}}
 }
+
+/* ---------- Fecha, clases y precio en los banners de cursos ---------- */
+.courses a:has(.datos){flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+.courses .datos{position:relative;display:flex;flex-wrap:wrap;gap:8px}
+.courses .datos b{font:600 .95rem/1.2 var(--font-body);letter-spacing:0;text-transform:none;color:var(--text);
+  padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.95);border:1px solid var(--line);white-space:nowrap}
+.courses .datos .js-precio{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:768px){
+  .courses a:has(.datos){gap:12px}
+  .courses .datos{gap:6px}
+  .courses .datos b{font-size:.8rem;padding:6px 10px}
+}
+
+/* ---------- Logo MF a un lado del nombre (inicio) ---------- */
+.home .marca{display:flex;align-items:center;gap:clamp(14px,2.6vw,32px);font-size:clamp(2.4rem,6.4vw,4.4rem)}
+.home .marca h1{font-size:1em}
+.home .marca img{height:1.75em;width:auto;flex:none}
+@media(max-width:940px){.home .marca img{height:1.5em}}
+@media(max-width:820px){.home .marca{justify-content:center;text-align:left}.home .marca h1{width:min-content}}
