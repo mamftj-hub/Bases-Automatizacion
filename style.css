@@ -586,5 +586,6 @@ section.s:last-of-type{padding-bottom:18px}
 .soon .espera-btn:hover{transform:translateY(-2px);filter:brightness(.9)}
 .soon .espera-btn:focus-visible{outline:3px solid var(--espera);outline-offset:3px}
 .soon .espera-btn svg{width:24px;height:24px;fill:currentColor;flex:none}
-.soon .espera small{display:block;margin-top:12px;color:var(--muted);font-size:.9rem}
+/* Título oculto a la vista; lo siguen leyendo Google y los lectores de pantalla */
+.solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:640px){.soon>div{padding:36px 8px}.soon .espera-btn{padding:17px 22px;white-space:nowrap}}
