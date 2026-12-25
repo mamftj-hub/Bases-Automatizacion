@@ -577,3 +577,14 @@ section.s:last-of-type{padding-bottom:18px}
 .home .marca img{height:1.75em;width:auto;flex:none}
 @media(max-width:940px){.home .marca img{height:1.5em}}
 @media(max-width:820px){.home .marca{justify-content:center;text-align:left}.home .marca h1{width:min-content}}
+
+/* ---------- Lista de espera (páginas "Próximamente"); --espera = color del curso ---------- */
+.soon .espera{max-width:460px;margin:0 auto 30px}
+.soon .espera p{color:var(--text);font-size:1.1rem;line-height:1.5;margin:0 0 18px}
+.soon .espera-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 30px;border-radius:8px;
+  background:var(--espera);color:#fff;font:700 1.1rem/1.2 var(--font-head);text-decoration:none;box-shadow:0 10px 24px rgba(15,27,45,.2);transition:transform .2s,filter .2s}
+.soon .espera-btn:hover{transform:translateY(-2px);filter:brightness(.9)}
+.soon .espera-btn:focus-visible{outline:3px solid var(--espera);outline-offset:3px}
+.soon .espera-btn svg{width:24px;height:24px;fill:currentColor;flex:none}
+.soon .espera small{display:block;margin-top:12px;color:var(--muted);font-size:.9rem}
+@media(max-width:640px){.soon>div{padding:36px 8px}.soon .espera-btn{padding:17px 22px;white-space:nowrap}}
